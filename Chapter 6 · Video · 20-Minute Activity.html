@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 6 · Video</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F5F3FF;--card:#fff;--ink:#1B1535;--mut:#5B5876;--line:#E6E1F7;--acc:#E0344F;--cy:#0F8F83;--dark:#14112B;--ok:#0B7A55;--okbg:#E3F7EE;--bad:#C42A44;--badbg:#FDE8EC;--hl:#EFEBFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112B;--card:#1F1B3F;--ink:#F1EEFF;--mut:#B5AFD6;--line:#34305E;--ok:#58D6A6;--okbg:#10372B;--bad:#FF8CA0;--badbg:#42182A;--hl:#2A2552;--cy:#2DD4C4}}
+:root[data-theme="dark"]{--bg:#14112B;--card:#1F1B3F;--ink:#F1EEFF;--mut:#B5AFD6;--line:#34305E;--ok:#58D6A6;--okbg:#10372B;--bad:#FF8CA0;--badbg:#42182A;--hl:#2A2552;--cy:#2DD4C4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--dark);color:#fff;padding:24px 16px 18px;border-radius:0 0 22px 22px}
+.hero .in{max-width:820px;margin:0 auto}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#22D3C5}
+h1{font:700 clamp(24px,5vw,34px)/1.2 Cambria,Georgia,serif;margin:6px 0 6px}.hero p{margin:0;color:#C9C4E8}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.timer{display:flex;align-items:center;gap:8px}#tm{font:700 28px/1 Cambria,Georgia,serif;color:#22D3C5;min-width:84px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:600}
+.hero button{background:#3A3566;color:#fff;padding:6px 12px}
+.prog{height:8px;background:#3A3566;border-radius:99px;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF4D6D,#22D3C5);transition:width .3s}
+#stats{font-size:14px;color:#C9C4E8}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}.how span{background:var(--hl);border-radius:99px;padding:5px 12px;font-size:14px}
+.nm{display:flex;gap:8px;align-items:center;margin:8px 0 4px}.nm input{flex:1;max-width:320px}
+input[type=text],input[type=number],textarea{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+h2{font:700 20px Cambria,Georgia,serif;margin:26px 0 4px}.tm2{color:var(--mut);font-size:14px;margin:0 0 10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.qh{display:flex;gap:10px;align-items:flex-start}.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.qt{font-weight:600;margin:3px 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}
+.opt input{margin-top:5px}.opt.sel{border-color:var(--cy);background:var(--hl)}.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{display:flex;gap:10px}.tf .opt{flex:1;justify-content:center;margin:0}
+ol.ord{list-style:none;margin:0;padding:0}.ord li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0}.ord li span{flex:1}
+.ord button{background:var(--hl);color:var(--ink);padding:4px 10px}
+.chk{background:var(--cy);color:#fff;margin-top:10px}.chk:disabled{opacity:.45;cursor:not-allowed}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15px}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}.fb.cmp{background:var(--hl);color:var(--ink)}
+.fb b{display:block;margin-bottom:2px}.fb .ex{color:var(--ink)}
+.actions{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;border-top:1px solid var(--line)}
+.save{background:var(--acc);color:#fff}.alt{background:var(--hl);color:var(--ink)}
+#st{min-height:22px;color:var(--mut);font-size:14px;margin:6px 0 0}
+</style></head><body>
+<header class="hero"><div class="in"><span class="chip">CHAPTER 6 · 20-MINUTE ACTIVITY</span><h1>Chapter 6 · Video</h1><p>Video standards, formats, shooting and editing. Try first, then check.</p>
+<div class="bar"><div class="timer"><span id="tm">20:00</span><button id="ts" type="button">Start timer</button><button id="tr" type="button">Reset</button></div><div id="stats"></div></div>
+<div class="prog"><i id="pg"></i></div></div></header>
+<main class="wrap">
+<div class="how"><span>1 · Try it first</span><span>2 · Check answer</span><span>3 · Save your answers</span></div>
+<div class="nm"><label for="nm">Your name</label><input id="nm" type="text" placeholder="Optional" autocomplete="name"></div>
+<div id="qs"></div>
+<div class="actions"><button class="save" id="sv" type="button">Save my answers</button><button class="alt" id="dl" type="button" hidden>Download as file</button><button class="alt" id="rs" type="button">Start over</button></div>
+<p id="st" role="status"></p>
+</main>
+<script>
+const DATA={"id": "ch6", "ch": 6, "title": "Chapter 6 · Video", "q": [{"t": "mcq", "q": "Which broadcast standard uses 625 lines at 25 frames per second?", "o": ["NTSC", "PAL", "HDTV 720p", "VHS"], "a": 1, "e": "PAL has 625 horizontal lines and 25 fps."}, {"t": "mcq", "q": "The aspect ratio of HDTV is:", "o": ["4:3", "16:9", "1:1", "3:2"], "a": 1, "e": "HDTV uses the widescreen 16:9 ratio."}, {"t": "mcq", "q": "A codec is:", "o": ["A type of camera", "An algorithm that compresses and decompresses video", "A TV broadcast standard", "A video cable"], "a": 1, "e": "Codec = compressor + decompressor."}, {"t": "mcq", "q": "Which analog method sends color and brightness over three separate cables?", "o": ["Composite video", "S-video", "Component video", "Streaming"], "a": 2, "e": "Component video separates the signal into three cables."}, {"t": "mcq", "q": "Chroma key (blue or green screen) is used to:", "o": ["Improve audio", "Superimpose subjects over different backgrounds", "Compress video", "Add subtitles"], "a": 1, "e": "The key color is removed and replaced with another background."}, {"t": "tf", "q": "Digital video has largely replaced analog video.", "a": true, "e": "Digital video is easier to store, copy and edit without quality loss."}, {"t": "tf", "q": "Titles should stay on screen long enough to be read.", "a": true, "e": "A good rule: read the title aloud twice."}, {"t": "tf", "q": "The NTSC standard runs at 25 frames per second.", "a": false, "e": "NTSC runs at about 30 fps with 525 lines. PAL runs at 25 fps."}, {"t": "order", "q": "Put the video production stages in order.", "items": ["Storyboard", "Shoot", "Edit", "Export", "Publish"], "e": "Plan first, record, assemble, render the final file, then share it."}, {"t": "num", "q": "Uncompressed 1080p video uses 3 bytes per pixel at 30 fps. How many MB per second? (1 MB = 1,000,000 bytes)", "a": 186.6, "tol": 1, "u": "MB/s", "e": "1920 × 1080 × 3 × 30 = 186,624,000 bytes per second ≈ 186.6 MB/s."}, {"t": "text", "q": "Why should video be compressed before delivery, and which format would you export to?", "m": "Raw video is huge (around 11 GB per minute at 1080p). Compression with a codec such as H.264 in an MP4 container makes streaming and sharing practical."}]};
+const KEY='act-'+DATA.id;
+let S={name:'',ans:{},chk:{}},dirty=false,downloads=null;
+const SEC={mcq:['Part A · Multiple choice',6],tf:['Part B · True or false',3],order:['Part C · Put in order',3],num:['Part D · Calculate',3],text:['Part E · Apply and reflect',5]};
+const Q=DATA.q.map((q,i)=>({...q,id:'q'+(i+1),n:i+1}));
+const perm=q=>{const n=q.items.length;let p=[...Array(n).keys()].sort((a,b)=>((a*7+3)%n)-((b*7+3)%n)||a-b);if(p.every((v,i)=>v===i))p=p.slice(1).concat(p[0]);return p};
+const cur=q=>S.ans[q.id]||perm(q);
+const done=q=>{const a=S.ans[q.id];return q.t==='text'?(a||'').trim().length>=15:q.t==='num'?(a!==undefined&&a!==''):a!==undefined};
+const okf=q=>{const a=S.ans[q.id];if(q.t==='mcq'||q.t==='tf')return a===q.a;if(q.t==='order')return a.join()===[...q.items.keys()].join();if(q.t==='num')return Math.abs(parseFloat(a)-q.a)<=q.tol;return null};
+const say=m=>{$('#st').textContent=m};function $(s,c,x){return typeof c==='undefined'&&s[0]==='#'?document.getElementById(s.slice(1)):mk(s,c,x)}
+function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function touch(){dirty=true;say('You have unsaved changes.');stats()}
+function stats(){const sc=Q.filter(q=>q.t!=='text'),c=Q.filter(q=>S.chk[q.id]).length,r=sc.filter(q=>S.chk[q.id]&&okf(q)).length,ch=sc.filter(q=>S.chk[q.id]).length;$('#stats').textContent=c+' of '+Q.length+' checked · Score '+r+'/'+ch;$('#pg').style.width=(100*c/Q.length)+'%'}
+function feedback(q,box){box.innerHTML='';const ok=okf(q),f=mk('div','fb '+(ok===null?'cmp':ok?'ok':'no'));
+ f.appendChild(mk('b',null,ok===null?'Compare with the model answer':ok?'✓ Correct!':'✗ Not quite'));
+ let ex=q.e||'';if(q.t==='mcq'&&!ok)ex='Correct answer: '+q.o[q.a]+'. '+ex;if(q.t==='tf'&&!ok)ex='The statement is '+(q.a?'true':'false')+'. '+ex;if(q.t==='order'&&!ok)ex='Correct order: '+q.items.map((s,i)=>(i+1)+'. '+s).join('  ')+'. '+ex;if(q.t==='num'&&!ok)ex='Correct answer: '+q.a+' '+(q.u||'')+'. '+ex;if(q.t==='text')ex=q.m;
+ f.appendChild(mk('span','ex',ex));box.appendChild(f)}
+function build(q){const c=mk('div','q'),h=mk('div','qh');h.appendChild(mk('div','n',q.n));h.appendChild(mk('div','qt',q.q));c.appendChild(h);
+ const lock=!!S.chk[q.id],btn=mk('button','chk','Check answer'),fb=mk('div');btn.type='button';
+ const upd=()=>{btn.disabled=lock||!done(q)};
+ if(q.t==='mcq'||q.t==='tf'){const opts=q.t==='mcq'?q.o:['True','False'],w=mk('div',q.t==='tf'?'tf':'');opts.forEach((o,i)=>{const val=q.t==='mcq'?i:i===0,l=mk('label','opt'),r=mk('input');r.type='radio';r.name=q.id;r.disabled=lock;r.checked=S.ans[q.id]===val;l.appendChild(r);l.appendChild(mk('span',null,o));
+  if(S.ans[q.id]===val)l.classList.add('sel');if(lock){if(val===q.a)l.classList.add('right');else if(S.ans[q.id]===val)l.classList.add('wrong')}
+  r.onchange=()=>{S.ans[q.id]=val;w.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));l.classList.add('sel');upd();touch()};w.appendChild(l)});c.appendChild(w)}
+ if(q.t==='order'){const ol=mk('ol','ord'),draw=()=>{ol.innerHTML='';cur(q).forEach((ix,pos)=>{const li=mk('li');li.appendChild(mk('span',null,(pos+1)+'. '+q.items[ix]));[['↑',-1],['↓',1]].forEach(([s,d])=>{const b=mk('button',null,s);b.type='button';b.disabled=lock||pos+d<0||pos+d>=q.items.length;b.setAttribute('aria-label',s==='↑'?'Move up':'Move down');b.onclick=()=>{const a=[...cur(q)];[a[pos],a[pos+d]]=[a[pos+d],a[pos]];S.ans[q.id]=a;draw();upd();touch()};li.appendChild(b)});ol.appendChild(li)})};draw();c.appendChild(ol)}
+ if(q.t==='num'){const i=mk('input');i.type='number';i.step='any';i.inputMode='decimal';i.value=S.ans[q.id]!==undefined?S.ans[q.id]:'';i.disabled=lock;i.placeholder='Type a number'+(q.u?' ('+q.u+')':'');i.oninput=()=>{S.ans[q.id]=i.value;upd();touch()};c.appendChild(i)}
+ if(q.t==='text'){const t=mk('textarea');t.value=S.ans[q.id]||'';t.disabled=lock;t.placeholder='Write at least a sentence…';t.oninput=()=>{S.ans[q.id]=t.value;upd();touch()};c.appendChild(t)}
+ btn.type='button';btn.onclick=()=>{S.chk[q.id]=true;touch();render(true)};upd();if(!lock)c.appendChild(btn);c.appendChild(fb);if(lock)feedback(q,fb);return c}
+function render(keep){const y=scrollY,root=$('#qs');root.innerHTML='';let last='';Q.forEach(q=>{if(q.t!==last){last=q.t;root.appendChild(mk('h2',null,SEC[q.t][0]));root.appendChild(mk('p','tm2','About '+SEC[q.t][1]+' minutes'))}root.appendChild(build(q))});$('#nm').value=S.name||'';stats();if(keep)scrollTo(0,y)}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);say('Welcome back! Your saved answers are restored.')}}catch(e){}}
+function save(){S.name=$('#nm').value;S.savedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(S));dirty=false;say('Saved ✓ '+new Date().toLocaleTimeString()+'. Your answers stay in this browser.')}catch(e){say('Saving is not available here. Use “Download as file” instead.')}}
+function report(){const sc=Q.filter(q=>q.t!=='text'&&S.chk[q.id]),r=sc.filter(okf).length;let t=DATA.title+'\nName: '+($('#nm').value||'(not given)')+'\nDate: '+new Date().toLocaleString()+'\nScore: '+r+'/'+sc.length+' (checked questions)\n\n';
+ Q.forEach(q=>{let a=S.ans[q.id];if(q.t==='mcq')a=a===undefined?'(no answer)':q.o[a];else if(q.t==='tf')a=a===undefined?'(no answer)':a?'True':'False';else if(q.t==='order')a=a?a.map(i=>q.items[i]).join(' > '):'(no answer)';else a=a||'(no answer)';t+=q.n+'. '+q.q+'\n   My answer: '+a+(q.t!=='text'&&S.chk[q.id]?'\n   Result: '+(okf(q)?'Correct':'Not quite'):'')+'\n\n'});return t}
+let secs=1200,iv=null;const show=()=>{$('#tm').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')};
+$('#ts').onclick=()=>{if(iv){clearInterval(iv);iv=null;$('#ts').textContent='Resume'}else{$('#ts').textContent='Pause';iv=setInterval(()=>{secs--;show();if(secs<=0){clearInterval(iv);iv=null;$('#ts').textContent='Start timer';say('Time is up! Check your answers and press Save.')}},1000)}};
+$('#tr').onclick=()=>{clearInterval(iv);iv=null;secs=1200;show();$('#ts').textContent='Start timer'};
+$('#sv').onclick=save;let armed=false;$('#rs').onclick=()=>{if(!armed){armed=true;$('#rs').textContent='Click again to clear everything';setTimeout(()=>{armed=false;$('#rs').textContent='Start over'},4000);return}armed=false;S={name:'',ans:{},chk:{}};try{localStorage.removeItem(KEY)}catch(e){}$('#rs').textContent='Start over';render();say('Cleared. Try again from the top!')};
+$('#dl').onclick=async()=>{try{await downloads.save({filename:'chapter-'+DATA.ch+'-activity-answers.txt',data:report()});say('File ready.')}catch(e){say(e&&e.code==='declined'?'Download cancelled.':'Download is not available here.')}};
+$('#nm').oninput=()=>{S.name=$('#nm').value;touch()};
+load();show();render();
+try{claude.use('downloads').then(d=>{if(d){downloads=d;$('#dl').hidden=false}}).catch(()=>{})}catch(e){}
+</script></body></html>
